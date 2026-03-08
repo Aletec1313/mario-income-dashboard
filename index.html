@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mario Dashboard</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); min-height: 100vh; color: white; padding: 20px; }
+.container { max-width: 1200px; margin: 0 auto; }
+header { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; }
+.mario { font-size: 50px; animation: bounce 2s infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes working { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-10deg) translateY(-5px); } 75% { transform: rotate(10deg) translateY(-5px); } }
+.working { animation: working 0.5s infinite; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 30px; }
+.card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; cursor: pointer; transition: all 0.3s; }
+.card:hover { transform: translateY(-5px); border-color: #E70012; }
+.card.active { border-color: #00A651; background: rgba(0,166,81,0.1); }
+.status { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
+.planning { background: #FFDF00; }
+.progress { background: #009FE3; }
+.active-dot { background: #00A651; }
+.price { font-size: 20px; font-weight: bold; color: #FFD700; margin-top: 10px; }
+.stats { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 20px; }
+.button { background: #E70012; color: white; padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer; margin: 5px; }
+.button:hover { background: #ff1a2e; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<div class="mario" id="mario">🍄</div>
+<div>
+<h1>Mario Income Dashboard</h1>
+<p>Sistema de Ingresos OpenClaw</p>
+</div>
+<div style="margin-left: auto; text-align: right;">
+<p style="font-size: 12px; color: #888;">Ingresos Estimados</p>
+<p style="font-size: 32px; font-weight: bold; color: #00A651;" id="total">€0</p>
+</div>
+</header>
+
+<div class="grid">
+<div class="card" onclick="toggle(this, 800)">
+<div style="display:flex; align-items:center; margin-bottom:10px;">
+<span class="status planning"></span>
+<strong>OpenClaw-as-a-Service</strong>
+</div>
+<p style="font-size: 14px; color: #aaa;">Vende configuraciones listas</p>
+<div class="price">€300-2000/mes</div>
+</div>
+
+<div class="card" onclick="toggle(this, 250)">
+<div style="display:flex; align-items:center; margin-bottom:10px;">
+<span class="status progress"></span>
+<strong>Micro-SaaS</strong>
+</div>
+<p style="font-size: 14px; color: #aaa;">Newsletter, leads, content</p>
+<div class="price">€10-500/mes</div>
+</div>
+
+<div class="card" onclick="toggle(this, 1200)">
+<div style="display:flex; align-items:center; margin-bottom:10px;">
+<span class="status progress"></span>
+<strong>Consultoria</strong>
+</div>
+<p style="font-size: 14px; color: #aaa;">Implementacion hora/proyecto</p>
+<div class="price">€80-300/hr</div>
+</div>
+
+<div class="card active" onclick="toggle(this, 600)">
+<div style="display:flex; align-items:center; margin-bottom:10px;">
+<span class="status active-dot"></span>
+<strong>Data Scraping</strong>
+</div>
+<p style="font-size: 14px; color: #aaa;">Extraccion de datos</p>
+<div class="price">€300-2000/proyecto</div>
+</div>
+
+<div class="card" onclick="toggle(this, 150)">
+<div style="display:flex; align-items:center; margin-bottom:10px;">
+<span class="status planning"></span>
+<strong>Template Sales</strong>
+</div>
+<p style="font-size: 14px; color: #aaa;">Notion, n8n, skills</p>
+<div class="price">€19-99/unidad</div>
+</div>
+
+<div class="card" onclick="toggle(this, 300)">
+<div style="display:flex; align-items:center; margin-bottom:10px;">
+<span class="status planning"></span>
+<strong>Affiliate</strong>
+</div>
+<p style="font-size: 14px; color: #aaa;">Contenido + comisiones</p>
+<div class="price">€100-500/mes</div>
+</div>
+
+<div class="card" onclick="toggle(this, 300)">
+<div style="display:flex; align-items:center; margin-bottom:10px;">
+<span class="status progress"></span>
+<strong>Content Creation</strong>
+</div>
+<p style="font-size: 14px; color: #aaa;">Blogs automatizados</p>
+<div class="price">€100-500/mes</div>
+</div>
+
+<div class="card active" onclick="toggle(this, 1000)">
+<div style="display:flex; align-items:center; margin-bottom:10px;">
+<span class="status active-dot"></span>
+<strong>Mission Control</strong>
+</div>
+<p style="font-size: 14px; color: #aaa;">Dashboard multi-agente</p>
+<div class="price">€500-2000/mes</div>
+</div>
+</div>
+
+<div style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 20px;">
+<h2 style="margin-bottom: 15px;">Controles de Mario</h2>
+<button class="button" onclick="setStatus('idle')">Descanso</button>
+<button class="button" onclick="setStatus('working')">Trabajando</button>
+<button class="button" style="background: #FFD700; color: black;" onclick="celebrate()">Celebrar</button>
+</div>
+
+<p style="text-align: center; margin-top: 30px; color: #666; font-size: 12px;">
+Mario Dashboard v1.0 | OpenClaw Edition
+</p>
+
+</div>
+
+<script>
+let total = 0;
+
+function toggle(el, value) {
+ el.classList.toggle('active');
+ updateTotal();
+}
+
+function updateTotal() {
+ const activeCards = document.querySelectorAll('.card.active');
+ total = 0;
+ activeCards.forEach(card => {
+ const priceText = card.querySelector('.price').textContent;
+ const match = priceText.match(/[0-9]+/);
+ if (match) {
+ const base = parseInt(match[0]);
+ total += base;
+ }
+ });
+ document.getElementById('total').textContent = '€' + total.toLocaleString();
+}
+
+function setStatus(status) {
+ const mario = document.getElementById('mario');
+ mario.className = 'mario';
+ if (status === 'working') {
+ mario.classList.add('working');
+ mario.textContent = '🏃';
+ }
+}
+
+function celebrate() {
+ const mario = document.getElementById('mario');
+ mario.textContent = '🎉';
+ setTimeout(() => {
+ mario.textContent = '🍄';
+ mario.className = 'mario';
+ }, 2000);
+}
+
+// Inicializar
+updateTotal();
+</script>
+
+</body>
+</html>
